@@ -1,0 +1,74 @@
+name: Bug report
+description: Something failed or behaved unexpectedly
+title: '[Bug]: '
+labels:
+- bug
+body:
+- type: markdown
+  attributes:
+    value: 'Thanks for reporting a problem. A few details make it much easier to reproduce.
+
+
+      For security issues, please do **not** use this form: see the security policy instead.'
+- type: input
+  id: version
+  attributes:
+    label: Version
+    description: Output of `./install.sh --version`
+    placeholder: 1.0.0
+  validations:
+    required: true
+- type: dropdown
+  id: release
+  attributes:
+    label: Debian release
+    options:
+    - Debian 13 (Trixie)
+    - Debian 12 (Bookworm)
+    - Other
+  validations:
+    required: true
+- type: input
+  id: hardware
+  attributes:
+    label: CPU and GPU
+    placeholder: e.g. Ryzen 5 5600 and Radeon RX 6600
+  validations:
+    required: true
+- type: dropdown
+  id: step
+  attributes:
+    label: Where did it go wrong?
+    options:
+    - install.sh (all steps)
+    - 01-amd-drivers.sh
+    - 02-kde-minimal.sh
+    - 03-network-manager.sh
+    - 04-kde-optional-apps.sh
+    - 05-apps.sh
+    - 06-fonts.sh
+    - Not sure
+  validations:
+    required: true
+- type: textarea
+  id: what
+  attributes:
+    label: What happened?
+    description: What did you run, what did you expect, and what happened instead?
+  validations:
+    required: true
+- type: textarea
+  id: output
+  attributes:
+    label: Terminal output
+    description: Paste the full output, including the error message.
+    render: shell
+  validations:
+    required: true
+- type: checkboxes
+  id: checks
+  attributes:
+    label: Before submitting
+    options:
+    - label: I searched the existing issues for this problem.
+      required: true
